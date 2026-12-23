@@ -2,7 +2,7 @@
 
 Persist a name and registration number using a parameterized SQLite statement.
 
-[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/android-sqlite-parameterized-store/releases/tag/debug-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
+[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/android-sqlite-store-app/releases/tag/debug-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
 
 ## End-to-End Architecture
 
@@ -54,8 +54,8 @@ Use **JDK 21**, Android Studio, and an Android SDK with the target platform inst
 | `app` | `com.yesh.database` | 24 | 36.1 | [Java](app/src/main/java) |
 
 ```sh
-git clone https://github.com/YeshwanthRajSelvaraj/android-sqlite-parameterized-store.git
-cd android-sqlite-parameterized-store
+git clone https://github.com/YeshwanthRajSelvaraj/android-sqlite-store-app.git
+cd android-sqlite-store-app
 ./gradlew assembleDebug testDebugUnitTest
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
