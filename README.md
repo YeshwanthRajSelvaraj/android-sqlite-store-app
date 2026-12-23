@@ -31,3 +31,4 @@ Submit a sample name and registration number. Check the insertion dialog and ins
 - [app](app/src/main) contains the manifest, code and resources for \`com.yesh.database\`.
 
 Release APKs are debug builds for testing. Local builds use your own debug key. Switching signatures may require uninstalling the previous build, which clears local data.
+Firebase Analytics is optional and disabled by default. To enable it, supply your own app/google-services.json locally.
