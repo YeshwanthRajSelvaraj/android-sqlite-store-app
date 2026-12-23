@@ -2,24 +2,34 @@
 
 Persist a name and registration number using a parameterized SQLite statement.
 
-[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/student-database-android-app/releases/tag/debug-1) &middot; [Build instructions](#build-and-install) &middot; [End-to-end verification](#end-to-end-verification)
+[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/android-sqlite-parameterized-store/releases/tag/debug-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
 
 ## End-to-End Architecture
 
 Bound parameters keep input values separate from SQL syntax. The database is stored in the app sandbox.
 
 ```mermaid
-flowchart TD
-    A["Name and registration fields"] -->|User Input / Trigger| B["MainActivity submit listener"]
-    B -->|Validation & Processing| C["SQLite SAMPLE_DB / STUDENT"]
-    C -->|Persistence / System Output| D["Save confirmation"]
-    classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef core fill:#f1f5f9,stroke:#475569,color:#0f172a
-    classDef result fill:#ccfbf1,stroke:#0f766e,color:#134e4a
-    class A input
-    class B,C core
-    class D result
+flowchart LR
+    subgraph UI["Presentation Layer"]
+        F["Name & Registration Form"]
+        Out["Status Confirmation"]
+    end
+    subgraph Data["Persistence Layer"]
+        MA["MainActivity Input Handler"]
+        SQL["Parameterized SQLite INSERT"]
+        DB["SAMPLE_DB / STUDENT Table"]
+    end
+    F --> MA --> SQL --> DB --> Out
 ```
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Language** | Java 21 |
+| **UI Framework** | XML + AppCompat |
+| **Core APIs & Libraries** | SQLiteDatabase, Parameterized INSERT Statements, Optional Firebase Analytics |
+| **Build System** | Gradle Kotlin DSL + JDK 21 |
 
 ## Annotated UI Walkthrough
 
@@ -35,22 +45,22 @@ Each numbered red circle highlights the interactive component and its role in th
 | **3** | Submit Record | Executes a parameterized INSERT into SAMPLE_DB without SQL injection risk. |
 
 
-## Build and install
+## Build and Install
 
-Use JDK 21, Android Studio and an Android SDK. Install the SDK platform listed below, accept its licenses and set ANDROID_HOME. Gradle downloads dependencies on the first build. No API key is required for the default build.
+Use **JDK 21**, Android Studio, and an Android SDK with the target platform installed. Gradle downloads dependencies automatically on the first build, and no API key is required for the default build.
 
 | Module | Application ID | Minimum API | Compile API | Source |
 |---|---|---|---|---|
-| app | `com.yesh.database` | 24 | 36.1 | [Java](app/src/main/java) |
+| `app` | `com.yesh.database` | 24 | 36.1 | [Java](app/src/main/java) |
 
 ```sh
-git clone https://github.com/YeshwanthRajSelvaraj/student-database-android-app.git
-cd student-database-android-app
+git clone https://github.com/YeshwanthRajSelvaraj/android-sqlite-parameterized-store.git
+cd android-sqlite-parameterized-store
 ./gradlew assembleDebug testDebugUnitTest
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-On Windows use `gradlew.bat` instead of `./gradlew`. Connect one test device or boot an emulator before running adb. Locally generated debug keys can differ from the release key. Uninstalling a mismatched build removes its local data.
+On Windows, use `gradlew.bat` instead of `./gradlew`. Connect a physical device or boot an emulator before running `adb`.
 
 ## End-to-End Verification
 
@@ -58,8 +68,10 @@ Save Iris and 404, then inspect STUDENT with Database Inspector. Repeat with an 
 
 ### Verification Checklist
 
-Record the Android API level, granted permissions, test inputs, expected result, and observed result. Repeat after restarting the activity to confirm state persistence. Distinguish a denied permission or unavailable sensor from a logic error. Gradle reports `NO-SOURCE` when a module has no unit tests.
+- Record the Android API level, granted runtime permissions, test inputs, expected outcome, and observed behavior.
+- Restart the activity or process to confirm state persistence where applicable.
+- Distinguish denied permissions or unavailable emulator sensors from application logic errors.
 
-Firebase Analytics is optional. It stays disabled unless you provide your own local `app/google-services.json`.
+Firebase Analytics is optional and remains disabled unless you supply a local `app/google-services.json`.
 
 Debug builds are provided for local testing and verification.
