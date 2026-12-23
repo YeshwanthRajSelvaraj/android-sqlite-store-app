@@ -37,10 +37,11 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 String name = e1.getText().toString();
                 String regNo = e2.getText().toString();
-                db.execSQL("INSERT INTO STUDENT VALUES('" + name + "','" + regNo + "')");
+                db.execSQL("INSERT INTO STUDENT (NAME, REGNO) VALUES (?, ?)",
+                        new Object[]{name, regNo});
 
                 AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
-                builder.setTitle("Successfully taken class for 17 students");
+                builder.setTitle("Student saved");
                 builder.setMessage("Data Inserted");
                 builder.show();
             }
