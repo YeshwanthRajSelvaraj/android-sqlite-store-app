@@ -75,3 +75,7 @@ Save Iris and 404, then inspect STUDENT with Database Inspector. Repeat with an 
 Firebase Analytics is optional and remains disabled unless you supply a local `app/google-services.json`.
 
 Debug builds are provided for local testing and verification.
+
+---
+
+If you find this project useful, please consider giving it a ⭐ star!
